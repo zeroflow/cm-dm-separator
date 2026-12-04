@@ -1,0 +1,53 @@
+ERC report (2026-12-04T23:13:46+0100, Encoding UTF8)
+
+***** Sheet /
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(101.60 mm, 68.58 mm): Symbol J1 [Conn_Coaxial]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(101.60 mm, 76.20 mm): Symbol #PWR003 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(101.60 mm, 88.90 mm): Symbol J3 [Conn_Coaxial]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(101.60 mm, 96.52 mm): Symbol #PWR005 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(101.60 mm, 109.22 mm): Symbol J2 [Conn_Coaxial]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(101.60 mm, 116.84 mm): Symbol #PWR004 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(121.92 mm, 96.52 mm): Symbol R2 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(121.92 mm, 102.87 mm): Symbol #PWR001 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(129.54 mm, 96.52 mm): Symbol R3 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(129.54 mm, 102.87 mm): Symbol #PWR002 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Transformer'
+    ; warning
+    @(152.40 mm, 88.90 mm): Symbol T1 [ADT1-6T]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(162.56 mm, 93.98 mm): Symbol #FLG01 [PWR_FLAG]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(162.56 mm, 96.52 mm): Symbol #PWR007 [GND]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Device'
+    ; warning
+    @(172.72 mm, 83.82 mm): Symbol R1 [R]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'Connector'
+    ; warning
+    @(196.85 mm, 83.82 mm): Symbol J4 [Conn_Coaxial]
+[lib_symbol_issues]: The current configuration does not include the symbol library 'power'
+    ; warning
+    @(196.85 mm, 91.44 mm): Symbol #PWR006 [GND]
+
+ ** ERC messages: 16  Errors 0  Warnings 16

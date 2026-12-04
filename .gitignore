@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+\#auto_saved_files\#
+fab/pos.csv
