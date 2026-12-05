@@ -65,11 +65,18 @@ dual LISN with 50 Ω outputs that are DC-blocked and limited.
   components); the spare PCBs stay bare.
 
 Check the bottom-side rotations in JLC's preview before ordering. T1 has a +90° offset in `tools/jlc.py`
-(`ROT_OFFSET`): JLC's footprint for C3304884 is turned against KiCad's, found in the preview on 2026-12-05.
+(`ROT_OFFSET`): JLC's footprint for C3304884 is turned against KiCad's. With it, T1 sits correctly in the JLCPCB
+placement preview (checked 2026-12-05); the 3D render did not load.
 
-Quote of 2026-12-05 for information, not ordered: 5 PCBs, 5 assembled, SMD only (jacks unticked):
-**€118.28** = PCB €30.92 (ENIG) + assembly €87.37, of which components €51.07 (T1 about $11 each, the resistors
-cents) and setup fee + stencil €31.38.
+Quotes of 2026-12-05 for information, not ordered (5 PCBs, ENIG, black solder mask, SMD only, jacks unticked):
+
+| | 5 of 5 assembled | 2 of 5 assembled |
+|---|---|---|
+| PCB | €30.92 | €30.92 |
+| Assembly | €87.37 | €56.74 |
+| of which components (T1 about $11 each) | €51.07 | €20.47 |
+| of which setup fee + stencil | €31.38 | €31.38 |
+| **Total** | **€118.28** | **€87.66** |
 
 | Ref | Part | LCSC |
 |---|---|---|
