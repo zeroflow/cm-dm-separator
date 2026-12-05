@@ -39,9 +39,11 @@ def uid(*key: object) -> str:
 PARTS = {
     "T1": ("Transformer:ADT1-6T", "ADT1-6T+", "RF_Mini-Circuits:Mini-Circuits_CD637_H5.23mm", "C3304884",
            "RF transformer 1:1, centre-tapped secondary, 30 kHz-125 MHz"),
-    "R1": ("Device:R", "49.9", "Resistor_SMD:R_0603_1608Metric", "C23185", "DM series matching, 1 % (0 R: plain)"),
-    "R2": ("Device:R", "100", "Resistor_SMD:R_0603_1608Metric", "C22775", "CM shunt matching, 1 % (DNP: plain)"),
-    "R3": ("Device:R", "100", "Resistor_SMD:R_0603_1608Metric", "C22775", "CM shunt matching, 1 % (DNP: plain)"),
+    # 1206 0.75 W: at 0.5 W per input, pure DM puts 0.5 W into R1, pure CM 0.25 W into R2 and R3 each
+    "R1": ("Device:R", "49.9", "Resistor_SMD:R_1206_3216Metric", "C4014562",
+           "DM series matching, 1 % 0.75 W (0 R: plain)"),
+    "R2": ("Device:R", "100", "Resistor_SMD:R_1206_3216Metric", "C844642", "CM shunt matching, 1 % 0.75 W (DNP: plain)"),
+    "R3": ("Device:R", "100", "Resistor_SMD:R_1206_3216Metric", "C844642", "CM shunt matching, 1 % 0.75 W (DNP: plain)"),
     "J1": ("Connector:Conn_Coaxial", "IN+", "Connector_Coaxial:SMA_Wurth_60312002114503_Vertical", "C6823889",
            "SMA jack vertical, from LISN line +"),
     "J2": ("Connector:Conn_Coaxial", "IN-", "Connector_Coaxial:SMA_Wurth_60312002114503_Vertical", "C6823889",
@@ -211,9 +213,10 @@ def write_schematic() -> dict[str, str]:
     sh.text("Matching: every input sees 50 Ohm for CM and DM.\n"
             "R2 || R3 = 50 Ohm in parallel with the analyzer -> 25 Ohm at the centre tap -> J3 reads (U1+U2)/2.\n"
             "R1 + analyzer = 100 Ohm on the primary -> J4 reads (U1-U2)/2.\n"
-            "Plain transformer variant (LISN-mate style): R1 = 0 Ohm, R2 and R3 not fitted.\n\n"
+            "Option, plain transformer (LISN-mate style): R1 = 0 Ohm, R2 and R3 not fitted. J4 then reads U1-U2.\n\n"
             "Layout: only J1 -> T1.6 and J2 -> T1.4 must be mirror images. Symmetry sets the CM/DM separation.\n"
-            "T1: no DC, max 0.5 W RF. Use only behind a LISN with DC-blocked, limited RF outputs.", 76.2, 124.46)
+            "Max 0.5 W RF per input (T1; R1-R3 are 0.75 W), no DC. Use only behind a LISN with DC-blocked,\n"
+            "limited RF outputs. Specified 150 kHz-30 MHz, usable to about 50 MHz.", 76.2, 124.46)
     out = [
         f'(kicad_sch (version 20250114) (generator "{NAME}-generate") (generator_version "9.0")',
         f'  (uuid "{root}") (paper "A4")',
@@ -237,7 +240,7 @@ POS = {  # ref: (x, y, rot, side); F = outside (jacks), B = inside (SMD)
     "J1": (86.0, 88.0, 0, "F"), "J3": (86.0, 100.0, 0, "F"), "J2": (86.0, 112.0, 0, "F"), "J4": (114.0, 100.0, 0, "F"),
     "T1": (100.0, 100.0, 0, "B"),
     "R1": (107.0, 97.46, 0, "B"),
-    "R2": (93.5, 98.3, 90, "B"), "R3": (93.5, 101.7, 270, "B"),
+    "R2": (93.5, 97.66, 90, "B"), "R3": (93.5, 102.34, 270, "B"),  # pad 1 0.47 mm from the CM trace
 }
 
 
@@ -448,7 +451,7 @@ def write_pcb(sym_uuid: dict[str, str]) -> Path:
     add_text(board, f"github.com/zeroflow/{NAME}", 100.0, 120.3, pcbnew.F_SilkS, size=0.8)
     add_text(board, "CM = (U1+U2)/2   DM = (U1-U2)/2", 100.0, 116.5, pcbnew.B_SilkS, size=0.8, mirror=True)
     add_text(board, f"{NAME} {VERSION}  MIT", 100.0, 118.3, pcbnew.B_SilkS, size=0.8, mirror=True)
-    add_text(board, "R1=0R, R2/R3 DNP: plain transformer", 100.0, 83.0, pcbnew.B_SilkS, size=0.8, mirror=True)
+    add_text(board, "Option R1=0R, R2/R3 DNP: plain transformer", 100.0, 83.0, pcbnew.B_SilkS, size=0.8, mirror=True)
 
     path = KICAD / f"{NAME}.kicad_pcb"
     pcbnew.SaveBoard(str(path), board)

@@ -23,12 +23,13 @@ dual LISN with 50 Ω outputs that are DC-blocked and limited.
 
 ## How it works
 
-- **T1 (ADT1-6T+):** one Mini-Circuits 1:1 transformer with a centre-tapped secondary, 30 kHz – 125 MHz.
+- **T1 (ADT1-6T+):** one Mini-Circuits 1:1 transformer with a centre-tapped secondary. Specified 150 kHz – 30 MHz,
+  usable to about 50 MHz (see [Limits](DESIGN.md#limits)).
   - The centre tap carries the CM.
   - The primary carries the DM.
 - **Matching:** R2 ∥ R3 (50 Ω) on the centre tap and R1 (49.9 Ω) in series with the DM jack make every input see 50 Ω.
   Each jack then reads exactly the definitions above, with no correction.
-- **Plain variant:** R1 = 0 Ω and R2/R3 not fitted give the plain transformer, for comparison.
+- **Plain variant:** R1 = 0 Ω and R2/R3 not fitted give the plain transformer, for comparison. J4 then reads U₁ − U₂.
 
 [Schematic (PDF)](docs/cm-dm-separator-schematic.pdf) · [design notes](DESIGN.md)
 
@@ -43,7 +44,9 @@ dual LISN with 50 Ω outputs that are DC-blocked and limited.
 2. Connect the analyzer to `CM` or `DM`, and **terminate the other jack with 50 Ω**.
 3. Read the level as usual. With the LISN's voltage division factor k added, it is the CM resp. DM voltage at the DUT.
 
-**No DC on any jack, max 0.5 W.** Use only behind a LISN with DC-blocked RF outputs.
+**No DC on any jack, max 0.5 W RF per input.** Use only behind a LISN with DC-blocked RF outputs.
+The CM and DM jacks are not 50 Ω sources (16.7 Ω and about 150 Ω); the readings assume a 50 Ω analyzer input, so an
+attenuator at the analyzer helps.
 
 ## Order
 
@@ -68,7 +71,9 @@ Check the bottom-side rotations in JLC's preview before ordering. T1 has a +90°
 (`ROT_OFFSET`): JLC's footprint for C3304884 is turned against KiCad's. With it, T1 sits correctly in the JLCPCB
 placement preview (checked 2026-12-05); the 3D render did not load.
 
-Quotes of 2026-12-05 for information, not ordered (5 PCBs, ENIG, black solder mask, SMD only, jacks unticked):
+Quotes of 2026-12-05 for information, not ordered (5 PCBs, ENIG, black solder mask, SMD only, jacks unticked). They
+were made with the earlier 0603 basic resistors; the 1206 0.75 W Vishay parts are extended parts, which adds a feeder
+loading fee for each of the two:
 
 | | 5 of 5 assembled | 2 of 5 assembled |
 |---|---|---|
@@ -81,8 +86,8 @@ Quotes of 2026-12-05 for information, not ordered (5 PCBs, ENIG, black solder ma
 | Ref | Part | LCSC |
 |---|---|---|
 | T1 | Mini-Circuits ADT1-6T+ | C3304884 |
-| R1 | 49.9 Ω 1 % 0603 | C23185 |
-| R2, R3 | 100 Ω 1 % 0603 | C22775 |
+| R1 | Vishay CRCW120649R9FKEAHP, 49.9 Ω 1 % 0.75 W 1206 | C4014562 |
+| R2, R3 | Vishay CRCW1206100RFKEAHP, 100 Ω 1 % 0.75 W 1206 | C844642 |
 | J1–J4 | Würth 60312002114503 SMA jack vertical | C6823889 |
 
 ## Verification with a NanoVNA
