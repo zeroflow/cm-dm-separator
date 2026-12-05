@@ -3,7 +3,7 @@
 
 Usage: python3 tools/jlc.py fab/pos.csv fab/
 Writes fab/jlc-bom.csv and fab/jlc-cpl.csv. Check the rotations of the bottom-side parts in JLC's preview:
-JLC's footprint origins sometimes differ from KiCad's.
+JLC's footprint origins sometimes differ from KiCad's. Corrections found there go into ROT_OFFSET.
 """
 
 from __future__ import annotations
@@ -16,6 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCH = ROOT / "kicad" / "cm-dm-separator.kicad_sch"
+
+# Added to the KiCad rotation. T1: JLC's ADT1-6T+ footprint (C3304884) is turned by 90 deg against the KiCad
+# CD637 footprint; in the JLCPCB preview of 2026-12-05 T1 had to be turned 90 deg counter-clockwise.
+ROT_OFFSET = {"T1": 90}
 
 
 def schematic_parts() -> dict[str, dict[str, str]]:
@@ -37,7 +41,7 @@ def main(pos_csv: str, out_dir: str) -> int:
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for r in rows:
             w.writerow([r["Ref"], f'{float(r["PosX"]):.3f}mm', f'{float(r["PosY"]):.3f}mm',
-                        "Top" if r["Side"] == "top" else "Bottom", f'{float(r["Rot"]) % 360:.0f}'])
+                        "Top" if r["Side"] == "top" else "Bottom", f'{(float(r["Rot"]) + ROT_OFFSET.get(r["Ref"], 0)) % 360:.0f}'])
     groups: dict[tuple[str, str], list[str]] = defaultdict(list)
     for r in rows:
         p = parts[r["Ref"]]

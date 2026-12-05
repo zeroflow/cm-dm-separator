@@ -60,8 +60,16 @@ dual LISN with 50 Ω outputs that are DC-blocked and limited.
 - **JLC assembles only the SMD parts, you solder the jacks:** untick J1–J4 in the BOM.
   - The jack ground pins sit in four solid copper planes, without thermal reliefs, on purpose.
   - Use a big tip and ≥ 70 W, and preheat the board to about 100 °C (hot plate or hot air).
+- **Assemble fewer boards than you order:** JLC makes at least 5 PCBs but can assemble only some of them (PCBA
+  quantity, e.g. 2). T1 is by far the most expensive part: 2 instead of 5 saves 3 × T1 (about €30 of the €51
+  components); the spare PCBs stay bare.
 
-Check the bottom-side rotations in JLC's preview before ordering.
+Check the bottom-side rotations in JLC's preview before ordering. T1 has a +90° offset in `tools/jlc.py`
+(`ROT_OFFSET`): JLC's footprint for C3304884 is turned against KiCad's, found in the preview on 2026-12-05.
+
+Quote of 2026-12-05 for information, not ordered: 5 PCBs, 5 assembled, SMD only (jacks unticked):
+**€118.28** = PCB €30.92 (ENIG) + assembly €87.37, of which components €51.07 (T1 about $11 each, the resistors
+cents) and setup fee + stencil €31.38.
 
 | Ref | Part | LCSC |
 |---|---|---|
